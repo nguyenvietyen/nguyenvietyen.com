@@ -3,10 +3,9 @@
  * Licensed under the MIT License
  * Modified for this site
  **/
-@import url('https://fonts.cdnfonts.com/css/jetbrains-mono-2');
 
 :root {
-  --font-family: "JetBrains Mono", monospace;
+  --font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   --line-height: 1.40rem;
   --border-thickness: 2px;
   --text-color: #000;
@@ -87,12 +86,11 @@ h1 {
 }
 h2 {
   font-size: 1rem;
-  text-transform: uppercase;
+  border-bottom: var(--border-thickness) solid var(--text-color);
+  padding-bottom: calc(var(--line-height) / 2);
 }
 h3 {
   font-size: 1rem;
-  border-bottom: var(--border-thickness) solid var(--text-color);
-  padding-bottom: calc(var(--line-height) / 2);
 }
 
 hr {
@@ -461,12 +459,13 @@ header h1 {
   line-height: 1.2;
 }
 
-header h1 .subtitle {
+header .subtitle {
   display: block;
   font-size: 0.8rem;
   font-weight: var(--font-weight-normal);
   letter-spacing: 0.1em;
-  margin-top: 0;
+  color: var(--text-color-alt);
+  margin-top: calc(var(--line-height) / 2);
 }
 
 img {
@@ -480,15 +479,32 @@ footer {
   text-align: center;
 }
 
-img.cubesat {
+figure.cubesat {
   display: block;
-  margin: 0 auto;
+  margin: calc(var(--line-height) * 2) auto;
   width: 66%;
   max-width: 100%;
 }
 
+figure.cubesat img {
+  width: 100%;
+  height: auto;
+  margin-bottom: 0;
+}
+
+figure.cubesat figcaption {
+  margin-top: calc(var(--line-height) / 2);
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--text-color-alt);
+}
+
+.note {
+  color: var(--text-color-alt);
+}
+
 @media screen and (max-width: 600px) {
-  img.cubesat {
+  figure.cubesat {
     width: 100%;
   }
 }
